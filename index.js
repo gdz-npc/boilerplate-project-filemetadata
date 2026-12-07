@@ -14,7 +14,7 @@ app.get('/', function (req, res) {
 const multer = require('multer');
 const upload = multer({ storage: multer.memoryStorage() });
 
-add.post('/api/fileanalyse', upload.single('upfile'), (req, res) => {
+app.post('/api/fileanalyse', upload.single('upfile'), (req, res) => {
   if (!req.file) {
     return res.json({ error: 'No file uploaded' });
   }
@@ -25,7 +25,6 @@ add.post('/api/fileanalyse', upload.single('upfile'), (req, res) => {
     size: req.file.size
   });
 });
-
 
 const port = process.env.PORT || 3000;
 app.listen(port, function () {
